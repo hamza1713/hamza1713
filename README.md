@@ -23,7 +23,7 @@ I build guardrails that let AI agents and RAG work safely on real company data.<
 
 [![mcp-secure-db](assets/mcp-secure-db.svg)](https://github.com/hamza1713/mcp-secure-db)
 
-**mcp-secure-db** · lets AI agents query a database read-only through MCP, behind 6 independent safeguards (role-based tool access, SQL AST validation, sandboxed execution, hard timeouts, PII blocking, audit logs). **199 tests** including bypass, fuzz and red-team cases.
+**mcp-secure-db** · lets AI agents query a database read-only through MCP, behind 6 independent safeguards (role-based tool access, SQL AST validation, sandboxed execution, hard timeouts, PII blocking, audit logs). **313 tests** across 24 files, including bypass, fuzz and red-team cases.
 [Repo](https://github.com/hamza1713/mcp-secure-db) · [Claims register](https://github.com/hamza1713/mcp-secure-db/blob/main/docs/CLAIMS.md) · `TypeScript` `Node.js` `MCP` `PostgreSQL` `SQLite`
 
 [![AI Code Review Agent](assets/code-review.svg)](https://github.com/hamza1713/AI-Code-Review-Agent)
