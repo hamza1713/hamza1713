@@ -28,6 +28,12 @@ Companies want AI agents that can touch their real databases and documents. The 
 **mcp-secure-db** · lets AI agents (Claude, Cursor, any MCP client) query a database read-only, behind 6 independent safeguards: role-based tool access, SQL AST validation, sandboxed execution, hard timeouts, PII blocking and audit logs. **547 tests**, including bypass, fuzz and red-team cases; mapped to the OWASP MCP Top 10.
 [Repo](https://github.com/hamza1713/mcp-secure-db) · [Claims register](https://github.com/hamza1713/mcp-secure-db/blob/main/docs/CLAIMS.md) · `TypeScript` `MCP` `PostgreSQL` `SQLite` `Redis` `Helm`
 
+<details>
+<summary><b>▶ See it block a malicious agent</b> (live run, not a mock-up)</summary>
+<br>
+<img src="assets/mcp-secure-db-demo.svg" width="900" alt="Live run: a normal query is allowed; DROP, a restricted table, PII via a CTE alias, and chained statements are blocked.">
+</details>
+
 [![AI Code Review Agent](assets/code-review.svg)](https://github.com/hamza1713/AI-Code-Review-Agent)
 
 **AI Code Review Agent** · runs Semgrep, Bandit and AST checks first, then a 3-agent review where an adversarial verifier must agree before a model-only finding is posted. Ships as a GitHub Action, SARIF export and 8 MCP tools. **750+ tests**; **14/14** seeded-defect regression cases caught.
