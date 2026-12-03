@@ -111,7 +111,7 @@ for (const light of [false, true]) {
   const rows = [
     ['ci', T.mint, 'mcp-secure-db', '547 ✓'],
     ['ci', T.mint, 'ai-code-review-agent', '750+ ✓'],
-    ['ci', T.mint, 'finsight', '85 ✓'],
+    ['ci', T.mint, 'finsight', '90 ✓'],
     ['map', T.sky, 'owasp mcp top 10', 'mapped'],
     ['eval', T.violet, 'rbac filter leaks', '0 / 6 roles'],
     ['eval', T.violet, 'seeded defects caught', '14 / 14'],
@@ -177,7 +177,7 @@ const projects = [
     title: 'FinSight',
     sub: 'Hybrid RAG + text-to-SQL with RBAC enforced before retrieval.',
     accent: '#2dd4bf',
-    metrics: [['85', 'TESTS · 20 SECURITY'], ['0', 'RBAC LEAKS · 6 ROLES'], ['<20ms', 'CACHE HIT']],
+    metrics: [['90', 'TESTS · 20 SECURITY'], ['0', 'RBAC LEAKS · 6 ROLES'], ['<20ms', 'CACHE HIT']],
     steps: [['3-layer RBAC gate', '6 roles'], ['Hybrid retrieval', 'RRF + rerank'], ['DuckDB sandbox', 'SELECT-only']],
   },
   {
