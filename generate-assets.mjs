@@ -76,19 +76,19 @@ for (const light of [false, true]) {
   // Left column
   b += `<circle cx="44" cy="47" r="3.5" fill="${c.accent}"/>`;
   b += `<circle cx="44" cy="47" r="7" fill="none" stroke="${c.accent}" stroke-opacity="0.35"/>`;
-  b += mono(58, 51, 'HAMZA ALI  /  AI & LLM SYSTEMS ENGINEER', 11.5, c.muted, 'letter-spacing="1.6" font-weight="500"');
+  b += mono(58, 51, 'HAMZA ALI  /  AI AGENT SECURITY ENGINEER', 11.5, c.muted, 'letter-spacing="1.6" font-weight="500"');
 
-  b += text(40, 122, 'Production AI systems', 43, c.fg, 'font-weight="700" letter-spacing="-1.6"');
-  b += `<text x="40" y="172" font-size="43" font-weight="700" letter-spacing="-1.6" fill="${c.fg}">that prove their <tspan fill="url(#word)">answers.</tspan></text>`;
+  b += text(40, 122, 'Guardrails for AI agents', 43, c.fg, 'font-weight="700" letter-spacing="-1.6"');
+  b += `<text x="40" y="172" font-size="43" font-weight="700" letter-spacing="-1.6" fill="${c.fg}">on real company <tspan fill="url(#word)">data.</tspan></text>`;
 
-  b += text(40, 210, 'Multi-agent workflows, enterprise RAG & text-to-SQL, and secure MCP', 15.5, c.muted, 'font-weight="400"');
-  b += text(40, 232, 'servers — with guardrails in code and tests that prove them.', 15.5, c.muted, 'font-weight="400"');
+  b += text(40, 210, 'Deterministic checks run in code before any model does: RBAC,', 15.5, c.muted, 'font-weight="400"');
+  b += text(40, 232, 'SQL AST validation, sandboxing, PII blocking. Tests prove each one.', 15.5, c.muted, 'font-weight="400"');
 
   // Stat row
   const stats = [
-    ['979+', 'AUTOMATED TESTS'],
-    ['4', 'FLAGSHIP SYSTEMS'],
-    ['0', 'RBAC FILTER LEAKS'],
+    ['1,300+', 'AUTOMATED TESTS'],
+    ['6', 'MCP GUARDRAIL LAYERS'],
+    ['0', 'RBAC LEAKS · 6 ROLES'],
   ];
   stats.forEach(([n, l], i) => {
     const x = 40 + i * 168;
@@ -97,7 +97,7 @@ for (const light of [false, true]) {
     b += mono(x, 314, l, 10, c.faint, 'letter-spacing="1.3"');
   });
 
-  b += mono(40, 340, 'LAHORE, PK  ·  UTC+5  ·  OPEN TO REMOTE ROLES', 10, c.faint, 'letter-spacing="1.4"');
+  b += mono(40, 340, 'LAHORE, PK  ·  UTC+5  ·  REMOTE WORLDWIDE OR ON-SITE', 10, c.faint, 'letter-spacing="1.4"');
 
   // Right: terminal evidence panel
   const px = 572, py = 34, pw = 356, ph = 292;
@@ -109,12 +109,12 @@ for (const light of [false, true]) {
   b += mono(px + pw / 2 + 12, py + 22, 'verified-evidence.log', 11, T.muted, 'text-anchor="middle"');
 
   const rows = [
-    ['ci', T.mint, 'ai-code-review-agent', '690+ ✓'],
-    ['ci', T.mint, 'mcp-secure-db', '199 ✓'],
-    ['ci', T.mint, 'finsight', '90 ✓'],
-    ['bench', T.sky, 'sql-ast-gate p50', '0.334ms'],
+    ['ci', T.mint, 'mcp-secure-db', '547 ✓'],
+    ['ci', T.mint, 'ai-code-review-agent', '750+ ✓'],
+    ['ci', T.mint, 'finsight', '85 ✓'],
+    ['map', T.sky, 'owasp mcp top 10', 'mapped'],
     ['eval', T.violet, 'rbac filter leaks', '0 / 6 roles'],
-    ['eval', T.violet, 'ragas relevancy', '0.894'],
+    ['eval', T.violet, 'seeded defects caught', '14 / 14'],
   ];
   const lx = px + 20, rx = px + pw - 20;
   rows.forEach(([tag, col, label, val], i) => {
@@ -140,7 +140,7 @@ for (const light of [false, true]) {
     svg(
       960,
       360,
-      'Hamza Ali — Full-Stack AI & LLM Systems Engineer. Production AI systems that prove their answers: Multi-Agent Workflows, Enterprise RAG & Text-to-SQL, and Secure MCP Servers.',
+      'Hamza Ali, AI agent security engineer. Guardrails for AI agents on real company data: RBAC, SQL AST validation, sandboxing and PII blocking, proven by 1,300+ automated tests.',
       b
     )
   );
@@ -151,24 +151,24 @@ for (const light of [false, true]) {
 // ─────────────────────────────────────────────────────────────
 const projects = [
   {
-    id: 'code-review',
+    id: 'mcp-secure-db',
     num: '01',
-    tag: 'PR ASSURANCE · MCP SERVER',
-    title: 'AI Code Review Agent v3.0',
-    sub: 'Zero-token static analysis gates a bounded multi-agent PR reviewer.',
-    accent: '#3ddc97',
-    metrics: [['690+', 'PYTEST TESTS'], ['18 / 0 / 0', 'TP · FP · FN'], ['3.72s', 'MEAN PR LATENCY']],
-    steps: [['SAST · AST · Tree-sitter', '0 tokens'], ['3-agent crew + reconciler', 'bounded'], ['SARIF 2.1 · 8 MCP tools', 'output']],
+    tag: 'AGENT SECURITY · MCP SERVER',
+    title: 'mcp-secure-db',
+    sub: 'Six independent guardrails between AI agents and your SQL database.',
+    accent: '#58a6ff',
+    metrics: [['547', 'AUTOMATED TESTS'], ['6', 'INDEPENDENT LAYERS'], ['OWASP', 'MCP TOP 10 MAPPED']],
+    steps: [['Default-deny RBAC', 'per role'], ['SQL AST validation', 'read-only'], ['Sandbox + PII guard', 'audited']],
   },
   {
-    id: 'mcp-secure-db',
+    id: 'code-review',
     num: '02',
-    tag: 'HARDENED MCP · SQL SECURITY',
-    title: 'mcp-secure-db',
-    sub: 'Six fail-closed layers between AI agents and your SQL database.',
-    accent: '#58a6ff',
-    metrics: [['199', 'SECURITY TESTS'], ['0.334ms', 'AST GATE P50'], ['6', 'FAIL-CLOSED LAYERS']],
-    steps: [['Default-deny RBAC', 'wire filter'], ['Local SQL AST gate', '0.334ms'], ['Sandbox + PII guard', '5s kill']],
+    tag: 'PR ASSURANCE · MCP SERVER',
+    title: 'AI Code Review Agent',
+    sub: 'Static analysis runs first, so the LLM only reviews what tools cannot.',
+    accent: '#3ddc97',
+    metrics: [['750+', 'PYTEST TESTS'], ['14 / 14', 'SEEDED DEFECTS'], ['8', 'MCP TOOLS']],
+    steps: [['Semgrep · Bandit · AST', '0 tokens'], ['3-agent review + verifier', 'bounded'], ['SARIF · GitHub Action', 'output']],
   },
   {
     id: 'finsight',
@@ -177,18 +177,18 @@ const projects = [
     title: 'FinSight',
     sub: 'Hybrid RAG + text-to-SQL with RBAC enforced before retrieval.',
     accent: '#2dd4bf',
-    metrics: [['90', 'TESTS · 20 OWASP'], ['0', 'RBAC FILTER LEAKS'], ['<20ms', 'CACHE HIT']],
+    metrics: [['85', 'TESTS · 20 SECURITY'], ['0', 'RBAC LEAKS · 6 ROLES'], ['<20ms', 'CACHE HIT']],
     steps: [['3-layer RBAC gate', '6 roles'], ['Hybrid retrieval', 'RRF + rerank'], ['DuckDB sandbox', 'SELECT-only']],
   },
   {
     id: 'factscope',
     num: '04',
-    tag: 'OSINT NEWSROOM · BROADCAST AI',
+    tag: 'NEWSROOM AI · WEB + DESKTOP',
     title: 'Factscope-AI',
-    sub: 'Newsroom fact-checking suite with a live TV broadcast engine.',
+    sub: 'Splits articles into claims and checks each one against live search.',
     accent: '#b392f0',
-    metrics: [['4', 'WORKSPACES'], ['3-tier', 'GEMINI FAILOVER'], ['120+', 'DOMAIN REGISTRY']],
-    steps: [['ClaimReview + SSRF shield', '120+ sites'], ['Script compliance audit', '0–100'], ['1080p broadcast overlay', 'OBS / vMix']],
+    metrics: [['4', 'WORKSPACES'], ['3-tier', 'MODEL FAILOVER'], ['120+', 'DOMAIN REGISTRY']],
+    steps: [['Claim extraction', 'atomic'], ['Search grounding', 'live'], ['Web + Electron', 'OBS / vMix']],
   },
 ];
 
