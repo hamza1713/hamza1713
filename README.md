@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
-  <img src="assets/hero-dark.svg" width="100%" alt="Hamza Ali, AI agent security engineer. Guardrails for AI agents on real company data, proven by 1,300+ automated tests.">
+  <img src="assets/hero-dark.svg" width="100%" alt="Hamza Ali, AI Engineer: AI agents, RAG and MCP. I build AI agents that are safe on real company data, proven by 1,300+ automated tests.">
 </picture>
 
 <p align="center">
@@ -15,7 +15,17 @@
 
 > **Now (Dec 2026):** adding PostgreSQL onboarding (`--init`) and a read-only audit console to [mcp-secure-db](https://github.com/hamza1713/mcp-secure-db/pulls), and contributing to the MCP ecosystem ([mcp-use#3055](https://github.com/mcp-use/mcp-use/pull/3055)).
 
-Companies want AI agents that can touch their real databases and documents. The blocker is trust: one prompt injection or one badly scoped query, and private data leaks. **I build the layer that makes that safe**, in plain code that a model can't talk its way around, and I test it until the numbers hold up.
+I'm Hamza, an **AI Engineer**. I build AI agents, RAG and text-to-SQL systems end to end, and I specialize in the part most demos skip: **making them safe to run on real company data**. One prompt injection or one badly scoped query can leak private data, so my guardrails live in plain code that a model can't talk its way around, and I test them until the numbers hold up.
+
+## What I do
+
+| | | Where to see it |
+| :--- | :--- | :--- |
+| 🛠️ **Build** | AI agents, RAG and text-to-SQL, end to end: FastAPI and TypeScript backends, React frontends, Docker, CI | [FinSight](https://github.com/hamza1713/finsight) · [AI Code Review Agent](https://github.com/hamza1713/AI-Code-Review-Agent) · [Factscope-AI](https://github.com/hamza1713/Factscope-AI) |
+| 🛡️ **Make it safe** | Access control before retrieval, SQL checked before it reaches the database, PII blocking, audit logs, secure MCP servers | [mcp-secure-db](https://github.com/hamza1713/mcp-secure-db) · [FinSight](https://github.com/hamza1713/finsight) |
+| 📏 **Prove it** | 1,300+ automated tests, evals and benchmarks, and the known limits written down for every project | [Claims register](https://github.com/hamza1713/mcp-secure-db/blob/main/docs/CLAIMS.md) · [benchmark](https://github.com/hamza1713/AI-Code-Review-Agent/blob/main/BENCHMARK_REPORT.md) |
+
+**Roles I'm a fit for:** AI Engineer · Applied AI / LLM Engineer · AI Agent Engineer · Forward Deployed Engineer
 
 ## 🛡️ Try to break my gateway
 
@@ -32,7 +42,7 @@ _No attempts yet. Be the first._
 ## How I build
 
 - **Deterministic first.** Access control, SQL parsing and static analysis run *before* any model sees a request. The LLM only handles what code can't. Security lives in code, not in prompts.
-- **Prove it.** Every repo publishes its tests, its evaluation method and its known limits. If I can't measure a claim, I don't make it.
+- **Measure before claiming.** Every repo publishes its tests, its evaluation method and its known limits. If I can't measure a claim, I don't make it.
 - **AI-assisted, human-owned.** I draft with Claude Code and Cursor; I own the architecture, the security rules and the test plans, and review every change. I wrote a free [119-page handbook on reviewing AI-written code](https://www.linkedin.com/in/hamza-ali-ai/recent-activity/all/).
 
 ## How I got here
@@ -86,7 +96,7 @@ _No attempts yet. Be the first._
 
 ## Let's talk
 
-**Open to AI engineer, agent security and Python backend roles**: seed to Series B startups, AI-native teams, and open-source companies.
+**Open to AI Engineer roles** (AI agents, RAG, MCP), including Applied AI, LLM and Forward Deployed Engineer roles: seed to Series B startups, AI-native teams, open-source companies, and product teams in Pakistan.
 Remote worldwide (UTC+5: full Gulf overlap, 4–5 h with UK/EU, early-morning US overlap) or on-site in Lahore.
 
 📫 [hamza171324@gmail.com](mailto:hamza171324@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hamza-ali-ai/) · [Upwork](https://www.upwork.com/freelancers/~01d818c5eaf77af914)

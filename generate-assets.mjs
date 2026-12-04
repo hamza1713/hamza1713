@@ -76,18 +76,18 @@ for (const light of [false, true]) {
   // Left column
   b += `<circle cx="44" cy="47" r="3.5" fill="${c.accent}"/>`;
   b += `<circle cx="44" cy="47" r="7" fill="none" stroke="${c.accent}" stroke-opacity="0.35"/>`;
-  b += mono(58, 51, 'HAMZA ALI  /  AI AGENT SECURITY ENGINEER', 11.5, c.muted, 'letter-spacing="1.6" font-weight="500"');
+  b += `<text x="58" y="52" font-size="13.5" class="m" letter-spacing="1.5" font-weight="600" fill="${c.muted}" xml:space="preserve">HAMZA ALI  /  <tspan fill="${c.fg}">AI ENGINEER</tspan>  ·  AGENTS, RAG &amp; MCP</text>`;
 
-  b += text(40, 122, 'Guardrails for AI agents', 43, c.fg, 'font-weight="700" letter-spacing="-1.6"');
-  b += `<text x="40" y="172" font-size="43" font-weight="700" letter-spacing="-1.6" fill="${c.fg}">on real company <tspan fill="url(#word)">data.</tspan></text>`;
+  b += text(40, 122, 'I build AI agents that', 43, c.fg, 'font-weight="700" letter-spacing="-1.6"');
+  b += `<text x="40" y="172" font-size="43" font-weight="700" letter-spacing="-1.6" fill="${c.fg}">are safe on <tspan fill="url(#word)">real data.</tspan></text>`;
 
-  b += text(40, 210, 'Deterministic checks run in code before any model does: RBAC,', 15.5, c.muted, 'font-weight="400"');
-  b += text(40, 232, 'SQL AST validation, sandboxing, PII blocking. Tests prove each one.', 15.5, c.muted, 'font-weight="400"');
+  b += text(40, 210, 'AI agents, RAG and text-to-SQL in Python and TypeScript, with', 15.5, c.muted, 'font-weight="400"');
+  b += text(40, 232, 'guardrails in plain code and tests that prove every claim.', 15.5, c.muted, 'font-weight="400"');
 
   // Stat row
   const stats = [
     ['1,300+', 'AUTOMATED TESTS'],
-    ['6', 'MCP GUARDRAIL LAYERS'],
+    ['4', 'AI SYSTEMS SHIPPED'],
     ['0', 'RBAC LEAKS · 6 ROLES'],
   ];
   stats.forEach(([n, l], i) => {
@@ -140,7 +140,7 @@ for (const light of [false, true]) {
     svg(
       960,
       360,
-      'Hamza Ali, AI agent security engineer. Guardrails for AI agents on real company data: RBAC, SQL AST validation, sandboxing and PII blocking, proven by 1,300+ automated tests.',
+      'Hamza Ali, AI Engineer: AI agents, RAG and MCP. I build AI agents that are safe on real company data, with guardrails in plain code and 1,300+ automated tests.',
       b
     )
   );
