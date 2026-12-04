@@ -1,8 +1,10 @@
 <a id="top"></a>
 
-<h1 align="center">Hamza Ali</h1>
-<p align="center"><b>AI Engineer · Agent &amp; MCP Security</b><br>
-I build guardrails that let AI agents and RAG work safely on real company data.</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.svg">
+  <img src="assets/hero-dark.svg" width="100%" alt="Hamza Ali, AI agent security engineer. Guardrails for AI agents on real company data, proven by 1,300+ automated tests.">
+</picture>
 
 <p align="center">
   <a href="https://personalportfolio-theta-gules-56.vercel.app/"><img src="assets/portfolio.svg" width="190" alt="Portfolio"></a>
@@ -11,25 +13,31 @@ I build guardrails that let AI agents and RAG work safely on real company data.<
   <a href="mailto:hamza171324@gmail.com"><img src="assets/contact.svg" width="190" alt="Email"></a>
 </p>
 
-**Open to AI Engineer and Python backend roles** · remote (UTC+5, full Gulf overlap, 4–5 h with UK/EU) or on-site in Lahore · [hamza171324@gmail.com](mailto:hamza171324@gmail.com)
+Companies want AI agents that can touch their real databases and documents. The blocker is trust: one prompt injection or one badly scoped query, and private data leaks. **I build the layer that makes that safe**, in plain code that a model can't talk its way around, and I test it until the numbers hold up.
 
 ## How I build
 
-**Deterministic first.** Access control, SQL parsing and static analysis run in plain code *before* any model sees a request. They're cheap, fast and predictable; the LLM only handles what code can't. Security lives in code, not in prompts.
-
-**With AI, and verified.** I use Claude Code and Cursor to draft code. I design the architecture, write the security rules and test plans, and review every change before it merges. Each repo documents its tests and its limits, and I wrote a free [119-page handbook on reviewing AI-written code](https://www.linkedin.com/in/hamza-ali-ai/recent-activity/all/).
+- **Deterministic first.** Access control, SQL parsing and static analysis run *before* any model sees a request. The LLM only handles what code can't. Security lives in code, not in prompts.
+- **Prove it.** Every repo publishes its tests, its evaluation method and its known limits. If I can't measure a claim, I don't make it.
+- **AI-assisted, human-owned.** I draft with Claude Code and Cursor; I own the architecture, the security rules and the test plans, and review every change. I wrote a free [119-page handbook on reviewing AI-written code](https://www.linkedin.com/in/hamza-ali-ai/recent-activity/all/).
 
 ## Flagship work
 
 [![mcp-secure-db](assets/mcp-secure-db.svg)](https://github.com/hamza1713/mcp-secure-db)
 
-**mcp-secure-db** · lets AI agents query a database read-only through MCP, behind 6 independent safeguards (role-based tool access, SQL AST validation, sandboxed execution, hard timeouts, PII blocking, audit logs). **313 tests** across 24 files, including bypass, fuzz and red-team cases.
-[Repo](https://github.com/hamza1713/mcp-secure-db) · [Claims register](https://github.com/hamza1713/mcp-secure-db/blob/main/docs/CLAIMS.md) · `TypeScript` `Node.js` `MCP` `PostgreSQL` `SQLite`
+**mcp-secure-db** · lets AI agents (Claude, Cursor, any MCP client) query a database read-only, behind 6 independent safeguards: role-based tool access, SQL AST validation, sandboxed execution, hard timeouts, PII blocking and audit logs. **547 tests**, including bypass, fuzz and red-team cases; mapped to the OWASP MCP Top 10.
+[Repo](https://github.com/hamza1713/mcp-secure-db) · [Claims register](https://github.com/hamza1713/mcp-secure-db/blob/main/docs/CLAIMS.md) · `TypeScript` `MCP` `PostgreSQL` `SQLite` `Redis` `Helm`
+
+<details>
+<summary><b>▶ See it block a malicious agent</b> (live run, not a mock-up)</summary>
+<br>
+<img src="assets/mcp-secure-db-demo.svg" width="900" alt="Live run: a normal query is allowed; DROP, a restricted table, PII via a CTE alias, and chained statements are blocked.">
+</details>
 
 [![AI Code Review Agent](assets/code-review.svg)](https://github.com/hamza1713/AI-Code-Review-Agent)
 
-**AI Code Review Agent** · runs Semgrep, Bandit and AST checks first, then a 3-agent CrewAI review, so the LLM only reviews what tools can't. Ships as a GitHub Action, SARIF export and 8 MCP tools for Claude Code and Cursor. **14/14** seeded-defect regression cases caught.
-[Repo](https://github.com/hamza1713/AI-Code-Review-Agent) · [Architecture](https://github.com/hamza1713/AI-Code-Review-Agent/blob/main/docs/ARCHITECTURE_AND_STRUCTURE.md) · `Python` `FastAPI` `CrewAI` `Tree-sitter` `React`
+**AI Code Review Agent** · runs Semgrep, Bandit and AST checks first, then a 3-agent review where an adversarial verifier must agree before a model-only finding is posted. Ships as a GitHub Action, SARIF export and 8 MCP tools. **750+ tests**; **14/14** seeded-defect regression cases caught.
+[Repo](https://github.com/hamza1713/AI-Code-Review-Agent) · [Architecture](https://github.com/hamza1713/AI-Code-Review-Agent/blob/main/docs/ARCHITECTURE_AND_STRUCTURE.md) · `Python` `FastAPI` `CrewAI` `Tree-sitter` `Prometheus`
 
 [![FinSight](assets/finsight.svg)](https://github.com/hamza1713/finsight)
 
@@ -38,29 +46,51 @@ I build guardrails that let AI agents and RAG work safely on real company data.<
 
 [![Factscope-AI](assets/factscope.svg)](https://github.com/hamza1713/Factscope-AI)
 
-**Factscope-AI** · news fact-checking for web and desktop: splits articles into claims, verifies them with search grounding, and falls back across 3 model tiers when quota runs out.
+**Factscope-AI** · news fact-checking for web and desktop: splits articles into claims, verifies each with live search grounding, and fails over across 3 model tiers when quota runs out.
 [Repo](https://github.com/hamza1713/Factscope-AI) · `TypeScript` `React` `Express` `Electron`
+
+## Recently shipped
+
+<sub>Updated daily by a GitHub Action from my merged pull requests.</sub>
+
+<!-- shipped:start -->
+- `2026-12-03` **AI-Code-Review-Agent** · [feat(review): post a model-only finding only after an adversarial verifier agrees](https://github.com/hamza1713/AI-Code-Review-Agent/pull/15)
+- `2026-12-03` **AI-Code-Review-Agent** · [feat(scanners): find the real-PR misses deterministically, give models whole functions](https://github.com/hamza1713/AI-Code-Review-Agent/pull/16)
+- `2026-12-02` **mcp-secure-db** · [feat(context): curated catalog descriptions and certified example queries](https://github.com/hamza1713/mcp-secure-db/pull/18)
+- `2026-12-02` **mcp-secure-db** · [feat(clients): connect any MCP client or LLM app to the gateway](https://github.com/hamza1713/mcp-secure-db/pull/17)
+<!-- shipped:end -->
 
 ## Open source
 
-- **mcp-use** · [PR #3055](https://github.com/mcp-use/mcp-use/pull/3055): a role-based SQLite MCP server example using mcp-use's RBAC middleware (in review).
+<!-- oss:start -->
+- **mcp-use/mcp-use** · [#3055 feat(examples): add role-based sqlite server example with mcp-use middleware](https://github.com/mcp-use/mcp-use/pull/3055) · 🟡 in review
+<!-- oss:end -->
+
+## Let's talk
+
+**Open to AI engineer, agent security and Python backend roles**: seed to Series B startups, AI-native teams, and open-source companies.
+Remote worldwide (UTC+5: full Gulf overlap, 4–5 h with UK/EU, early-morning US overlap) or on-site in Lahore.
+
+📫 [hamza171324@gmail.com](mailto:hamza171324@gmail.com) · [LinkedIn](https://www.linkedin.com/in/hamza-ali-ai/) · [Upwork](https://www.upwork.com/freelancers/~01d818c5eaf77af914)
+
+<details>
+<summary><b>Stack</b></summary>
+
+- **AI:** Python · TypeScript · MCP · LangGraph · CrewAI · RAG (hybrid search, reranking) · RAGAS
+- **Backend &amp; data:** FastAPI · Node.js · PostgreSQL · SQLite · DuckDB · Redis · ChromaDB
+- **Security &amp; quality:** Semgrep · Bandit · Pytest · Vitest · k6 · OpenTelemetry
+- **Infra:** Docker · Helm · GitHub Actions · GHCR · Prometheus
+
+</details>
 
 <details>
 <summary><b>More projects</b></summary>
 
-- [Portfolio &amp; Systems Lab](https://github.com/hamza1713/Portfolio) · React/TypeScript site with interactive MCP and cost explorers
+- [Portfolio &amp; Systems Lab](https://github.com/hamza1713/Portfolio) · step through agent guardrails, inspect MCP tool schemas, estimate token costs
 - [Autonomous Social Media Brand Manager](https://github.com/hamza1713/Autonomous-Social-Media-Brand-Manager) · 5-agent CrewAI pipeline
-- [Deep-Fake Detection](https://github.com/hamza1713/Deep-Fake-Detection) · experimental multimodal media analysis
-- [DS-ML-PROJECTS](https://github.com/hamza1713/DS-ML-PROJECTS) · tabular ML with cross-validated XGBoost
 
 </details>
 
-## Stack
-
-- **AI:** Python · TypeScript · LangGraph · CrewAI · MCP · RAG (hybrid search, reranking) · RAGAS
-- **Backend &amp; data:** FastAPI · Node.js · PostgreSQL · SQLite · DuckDB · Redis · ChromaDB
-- **Quality &amp; infra:** Pytest · Vitest · Semgrep · Docker · GitHub Actions
-
 ---
 
-BS Computer Science, Abbottabad University of Science and Technology (2026) · Lahore, Pakistan
+<sub>BS Computer Science, Abbottabad University of Science and Technology (2026) · Lahore, Pakistan · Every number above links to the test suite or report behind it.</sub>
