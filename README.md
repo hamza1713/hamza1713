@@ -82,6 +82,7 @@ _No attempts yet. Be the first._
 <sub>Updated daily by a GitHub Action from my merged pull requests.</sub>
 
 <!-- shipped:start -->
+- `2026-12-04` **Portfolio** · [Portfolio v2: AI Engineer positioning, mcp-secure-db flagship, What I do, journey](https://github.com/hamza1713/Portfolio/pull/2)
 - `2026-12-03` **AI-Code-Review-Agent** · [feat(review): post a model-only finding only after an adversarial verifier agrees](https://github.com/hamza1713/AI-Code-Review-Agent/pull/15)
 - `2026-12-03` **AI-Code-Review-Agent** · [feat(scanners): find the real-PR misses deterministically, give models whole functions](https://github.com/hamza1713/AI-Code-Review-Agent/pull/16)
 - `2026-12-02` **mcp-secure-db** · [feat(context): curated catalog descriptions and certified example queries](https://github.com/hamza1713/mcp-secure-db/pull/18)
