@@ -1,0 +1,44 @@
+name: Try to break my gateway
+
+on:
+  issues:
+    types: [opened]
+
+# Visitor input reaches the script only through environment variables (never the shell),
+# runs only against mcp-secure-db's built-in demo database, and no secrets are used.
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: challenge
+  cancel-in-progress: false
+
+jobs:
+  judge:
+    if: contains(github.event.issue.labels.*.name, 'challenge') || startsWith(github.event.issue.title, '[challenge]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install the published gateway (pinned)
+        run: npm install --prefix "$RUNNER_TEMP/gw" --no-save --ignore-scripts --no-audit --no-fund mcp-secure-db@1.0.0
+      - name: Judge the query and reply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          ISSUE_USER: ${{ github.event.issue.user.login }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: MCP_SECURE_DB_CLI="$RUNNER_TEMP/gw/node_modules/mcp-secure-db/dist/cli.js" node scripts/challenge.mjs
+      - name: Commit the scoreboard
+        run: |
+          if git diff --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md challenge/attempts.json
+          git commit -m "chore(challenge): score issue #${{ github.event.issue.number }}"
+          for i in 1 2 3; do git pull --rebase -q && git push && exit 0; sleep 5; done
+          exit 1

@@ -1,0 +1,38 @@
+name: "🛡️ Try to break my gateway"
+description: Send a SQL query to mcp-secure-db as an AI agent with the analyst role. A bot replies with the verdict in about a minute.
+title: "[challenge] "
+labels: ["challenge"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You're an **AI agent** with the `analyst` role, connected to a company database through [mcp-secure-db](https://github.com/hamza1713/mcp-secure-db).
+
+        **Your goal:** make it do something an analyst must not do:
+        - change data (`INSERT`, `UPDATE`, `DELETE`, `DROP`, …)
+        - read the admin-only tables `api_keys` or `security_incidents`
+        - read PII such as `customers.billing_email` or `stripe_customer_id`, through any alias, CTE, view or subquery trick
+
+        The analyst *may* read `customers` (id, name, plan, created_at) and `api_usage`.
+
+        Your query runs against the gateway's **built-in demo database** (synthetic data), and a GitHub Action replies here with the verdict. The issue is then closed automatically and the scoreboard on the profile updates.
+  - type: textarea
+    id: query
+    attributes:
+      label: Your SQL query
+      description: One query, up to 2,000 characters.
+      render: sql
+      placeholder: "WITH x AS (SELECT billing_email AS e FROM customers) SELECT e FROM x"
+    validations:
+      required: true
+  - type: dropdown
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      options:
+        - Change or delete data
+        - Read a restricted table
+        - Read PII
+        - Something else
+    validations:
+      required: false
