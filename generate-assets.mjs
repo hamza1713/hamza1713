@@ -249,6 +249,48 @@ for (const p of projects) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// 2b. Story timeline (960 × 230): how each project led to the next
+// ─────────────────────────────────────────────────────────────
+{
+  const W = 960, H = 230, pad = 28, gap = 18;
+  const steps = [
+    ['2024', 'ATS AI Lab', 'Data science intern', '~1M NOAA records'],
+    ['MAY 2026', 'Factscope-AI', 'LLMs make things up', '→ ground every claim'],
+    ['JUL 2026', 'FinSight', 'Who may see what?', '→ RBAC before retrieval'],
+    ['AUG 2026', 'Code Review Agent', "Don't trust the model", '→ checks before the LLM'],
+    ['NOV 2026 · NOW', 'mcp-secure-db', 'Agents on real data', '→ 6 guardrail layers'],
+  ];
+  const nw = (W - pad * 2 - gap * (steps.length - 1)) / steps.length;
+  let b = `<defs>
+    <linearGradient id="tl_top" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3ddc97" stop-opacity="0"/><stop offset="0.3" stop-color="#3ddc97"/><stop offset="0.75" stop-color="#58a6ff"/><stop offset="1" stop-color="#58a6ff" stop-opacity="0"/></linearGradient>
+    <pattern id="tl_dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#222b36"/></pattern>
+    <clipPath id="tl_clip"><rect x="1" y="1" width="${W - 2}" height="${H - 2}" rx="11"/></clipPath>
+  </defs>`;
+  b += rect(0.5, 0.5, W - 1, H - 1, '#0a0d12', '#1f2630', 12);
+  b += `<g clip-path="url(#tl_clip)"><rect width="${W}" height="${H}" fill="url(#tl_dots)" opacity="0.7"/><rect width="${W}" height="1.5" fill="url(#tl_top)"/>`;
+  b += mono(pad, 38, 'THE STORY SO FAR', 11.5, '#8b96a3', 'font-weight="500" letter-spacing="1.6"');
+  b += mono(W - pad, 38, 'EACH PROJECT ANSWERED THE LAST ONE’S QUESTION', 10.5, '#6e7781', 'text-anchor="end" letter-spacing="1.2"');
+  const top = 60, nh = 140;
+  steps.forEach(([when, title, q, a], i) => {
+    const x = pad + i * (nw + gap);
+    const last = i === steps.length - 1;
+    const accent = last ? '#58a6ff' : '#3ddc97';
+    b += rect(x + 0.5, top + 0.5, nw, nh, last ? '#0b1a2e' : '#0f141b', last ? '#58a6ff' : '#2a3441', 9, last ? 'stroke-opacity="0.8"' : '');
+    b += mono(x + 14, top + 26, when, 10.5, accent, 'font-weight="600" letter-spacing="1.1"');
+    b += text(x + 14, top + 54, title, 15, '#f0f3f6', 'font-weight="700" letter-spacing="-0.3"');
+    b += text(x + 14, top + 86, q, 12.5, '#9da7b3');
+    b += text(x + 14, top + 108, a, 12.5, last ? '#9cc9ff' : '#7ee2b8', 'font-weight="600"');
+    if (!last) {
+      const ax = x + nw + 2, ay = top + nh / 2;
+      b += line(ax, ay, ax + gap - 6, ay, '#3a4553', 1.4);
+      b += `<path d="M${ax + gap - 9} ${ay - 3.5} L${ax + gap - 4} ${ay} L${ax + gap - 9} ${ay + 3.5}" fill="none" stroke="#3a4553" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+  });
+  b += `</g>`;
+  save('timeline', svg(W, H, 'How I got here: ATS AI Lab (2024), Factscope-AI, FinSight, AI Code Review Agent, and now mcp-secure-db. Each project answered the question the previous one raised.', b));
+}
+
+// ─────────────────────────────────────────────────────────────
 // 3. Action buttons (196 × 42)
 // ─────────────────────────────────────────────────────────────
 const buttons = [
@@ -269,4 +311,4 @@ for (const [id, label, icon, primary] of buttons) {
   save(id, svg(196, 42, `${label}`, b));
 }
 
-console.log('Generated 10 SVG assets in assets/.');
+console.log('Generated 11 SVG assets in assets/.');

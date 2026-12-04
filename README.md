@@ -37,19 +37,7 @@ _No attempts yet. Be the first._
 
 ## How I got here
 
-Each project answered the question the one before it raised.
-
-```mermaid
-flowchart LR
-  A["<b>2024 · ATS AI Lab</b><br/>Data science intern<br/>~1M NOAA records"]
-  B["<b>May 2026 · Factscope-AI</b><br/>LLMs make things up<br/>→ ground every claim"]
-  C["<b>Jul 2026 · FinSight</b><br/>Who may see what?<br/>→ RBAC before retrieval"]
-  D["<b>Aug 2026 · Code Review Agent</b><br/>Don't trust the model<br/>→ checks before the LLM"]
-  E["<b>Nov 2026 · mcp-secure-db</b><br/>Agents on real databases<br/>→ 6 guardrail layers"]
-  A --> B --> C --> D --> E
-  classDef now fill:#0b2a4a,stroke:#58a6ff,color:#e6edf3,stroke-width:2px
-  class E now
-```
+<img src="assets/timeline.svg" width="100%" alt="How I got here: ATS AI Lab (2024), then Factscope-AI (LLMs make things up, so ground every claim), FinSight (who may see what, so RBAC before retrieval), AI Code Review Agent (don't trust the model, so checks before the LLM), and now mcp-secure-db (agents on real data, so 6 guardrail layers).">
 
 ## Flagship work
 
